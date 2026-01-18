@@ -6,13 +6,11 @@
 ![FastAPI](https://img.shields.io/badge/fastapi-0.109-teal.svg)
 ![TailwindCSS](https://img.shields.io/badge/tailwindcss-3.4-sky.svg)
 
-**Recommended Repo Name:** `django-fastapi-hybrid-blog`
 
 ## 📖 Project Description
 
 A next-generation blogging platform that bridges the gap between traditional web frameworks and modern async APIs. This project demonstrates a **Hybrid Architecture** where **Django** handles the Server-Side Rendered (SSR) frontend and ORM, while **FastAPI** powers a high-performance, asynchronous REST API, both running on a single ASGI server.
 
-Designed with a "Resume-Ready" mindset, it features a premium **Glassmorphism UI** built with Tailwind CSS, strict security practices, and a production-grade folder structure.
 
 ## ✨ Key Features
 
@@ -26,9 +24,9 @@ Designed with a "Resume-Ready" mindset, it features a premium **Glassmorphism UI
 -   **Clean Forms**: Custom form widgets with proper placeholders and validation styling.
 
 ### 🔒 Enhanced Security
--   **Strict JWT Auth**: API uses `HTTPBearer` scheme (Lock Icon in Swagger) with standard "Bearer <token>" header.
+-   **JWT Auth**: API uses `HTTPBearer` scheme with standard "Bearer <token>" header.
 -   **Password Policy**: Custom validator enforcing special characters (`!@#$%^&*`).
--   **Static OTP**: Multi-factor authentication simulation for login security.
+-   **Static OTP**: Multi-factor authentication simulation for login security. 
 
 ### 📸 Multimedia
 -   **Image Uploads**: Full support for cover images on blog posts using `Pillow`.
