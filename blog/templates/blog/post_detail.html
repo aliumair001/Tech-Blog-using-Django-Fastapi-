@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} - The Tech Blog{% endblock %}
+
+{% block content %}
+<article class="bg-white rounded-lg shadow-xl p-8 md:p-12 mb-8">
+    {% if post.image %}
+    <img src="{{ post.image.url }}" alt="{{ post.title }}" class="w-full h-96 object-cover rounded-lg mb-8">
+    {% endif %}
+    <h1 class="text-4xl font-extrabold text-gray-900 mb-4">{{ post.title }}</h1>
+    <div class="flex items-center text-gray-500 text-sm mb-8 border-b pb-4">
+        <span>By <span class="font-semibold text-gray-700">{{ post.author }}</span></span>
+        <span class="mx-2">&bull;</span>
+        <span>{{ post.created_at|date:"F d, Y" }}</span>
+    </div>
+
+    <div class="prose prose-lg max-w-none text-gray-700 leading-relaxed">
+        {{ post.content|linebreaks }}
+    </div>
+
+    {% if user == post.author %}
+    <div class="mt-8 flex gap-4 pt-4 border-t">
+        <a href="{% url 'blog:post_edit' post.slug %}"
+            class="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 transition">Edit</a>
+        <a href="{% url 'blog:post_delete' post.slug %}"
+            class="px-4 py-2 bg-red-100 text-red-600 rounded hover:bg-red-200 transition"
+            onclick="return confirm('Are you sure?')">Delete</a>
+    </div>
+    {% endif %}
+</article>
+
+<div class="mb-12">
+    <a href="{% url 'blog:post_list' %}" class="text-blue-600 hover:text-blue-800 font-semibold flex items-center">
+        &larr; Back to Posts
+    </a>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="bg-white rounded-lg shadow-lg overflow-hidden">
+    <div class="px-6 py-12 text-center md:px-12 lg:py-24 lg:text-left flex flex-col lg:flex-row items-center">
+        <div class="w-full lg:w-1/2 mb-12 lg:mb-0">
+            <h1 class="text-5xl font-bold tracking-tight mb-6 text-gray-900 leading-tight">
+                Welcome to <br />
+                <span class="text-blue-600">The Tech Blog</span>
+            </h1>
+            <p class="text-gray-500 text-lg mb-8">
+                Your daily dose of technology news, tutorials, and insights. Join our community of developers and
+                enthusiasts.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center lg:justify-start">
+                <a href="{% url 'blog:post_list' %}"
+                    class="inline-block px-8 py-3 bg-blue-600 text-white font-medium text-sm leading-snug uppercase rounded shadow-md hover:bg-blue-700 hover:shadow-lg focus:bg-blue-700 focus:shadow-lg focus:outline-none focus:ring-0 active:bg-blue-800 active:shadow-lg transition duration-150 ease-in-out">
+                    Read Posts
+                </a>
+                <a href="{% url 'users:register' %}"
+                    class="inline-block px-8 py-3 bg-gray-100 text-blue-600 font-medium text-sm leading-snug uppercase rounded shadow-md hover:bg-gray-200 hover:shadow-lg focus:bg-gray-200 focus:shadow-lg focus:outline-none focus:ring-0 active:bg-gray-300 active:shadow-lg transition duration-150 ease-in-out">
+                    Join Us
+                </a>
+            </div>
+        </div>
+        <div class="w-full lg:w-1/2 flex justify-center">
+            <!-- Abstract tech illustration placeholder -->
+            <div
+                class="w-64 h-64 bg-gradient-to-tr from-blue-400 to-purple-500 rounded-full opacity-80 blur-2xl absolute">
+            </div>
+            <img src="{% static 'images/logo.png' %}" alt="Hero"
+                class="relative w-64 h-64 object-contain animate-bounce-slow">
+        </div>
+    </div>
+</div>
+{% endblock %}

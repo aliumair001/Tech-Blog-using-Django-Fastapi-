@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Login - The Tech Blog{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto bg-white rounded-xl shadow-md overflow-hidden md:max-w-md mt-12">
+    <div class="p-8">
+        <div class="uppercase tracking-wide text-sm text-blue-500 font-semibold mb-6">Welcome Back</div>
+        <h2 class="block mt-1 text-lg leading-tight font-medium text-black mb-6">Login to your account</h2>
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline transition duration-150">
+                Login
+            </button>
+        </form>
+        <p class="mt-6 text-center text-sm text-gray-600">
+            Don't have an account? <a href="{% url 'users:register' %}"
+                class="text-blue-600 hover:text-blue-800 font-bold">Sign Up</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - The Tech Blog{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-md">
+    <h2 class="text-3xl font-bold mb-6 text-gray-800 border-b pb-2">{{ title }}</h2>
+    <form method="post" enctype="multipart/form-data" class="space-y-6">
+        {% csrf_token %}
+
+        <!-- Render form manually or with tweaks to add classes via widget tweaks if installed, 
+             but we added classes in forms.py (form-control). 
+             We need to ensure those classes map to Tailwind or we just add utility classes here. 
+             Since forms.py uses 'form-control', let's just make sure we styling that or wrap it.
+             Simplest is to just render as_p and style the inputs globally or rely on forms.py widgets.
+        -->
+        {% for field in form %}
+        <div class="block">
+            <label class="block text-gray-700 text-sm font-bold mb-2" for="{{ field.id_for_label }}">
+                {{ field.label }}
+            </label>
+            {{ field }}
+            {% if field.help_text %}
+            <p class="text-gray-600 text-xs italic">{{ field.help_text }}</p>
+            {% endif %}
+            {% for error in field.errors %}
+            <p class="text-red-500 text-xs italic">{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+        <div class="flex items-center gap-4 mt-8">
+            <button type="submit"
+                class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded focus:outline-none focus:shadow-outline transition">
+                Save Post
+            </button>
+            <a href="{% url 'blog:post_list' %}" class="text-gray-600 hover:text-gray-800 font-semibold">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<!-- Quick styling for form widgets added in forms.py -->
+<style>
+    .form-control {
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.375rem;
+        background-color: #fff;
+    }
+
+    .form-check-input {
+        height: 1.25rem;
+        width: 1.25rem;
+    }
+</style>
+{% endblock %}

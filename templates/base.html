@@ -1,0 +1,121 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}The Tech Blog{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 font-sans leading-normal tracking-normal">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between">
+                <div class="flex space-x-7">
+                    <div>
+                        <!-- Website Logo -->
+                        <a href="{% url 'home' %}" class="flex items-center py-4 px-2">
+                            <img src="{% static 'images/logo.png' %}" alt="Logo" class="h-10 w-10 mr-2">
+                            <span class="font-bold text-gray-500 text-lg">The Tech Blog</span>
+                        </a>
+                    </div>
+                    <!-- Primary Navbar items -->
+                    <div class="hidden md:flex items-center space-x-1">
+                        <a href="{% url 'home' %}"
+                            class="py-4 px-2 text-gray-500 hover:text-blue-500 transition duration-300 font-semibold">Home</a>
+                        <a href="{% url 'blog:post_list' %}"
+                            class="py-4 px-2 text-gray-500 hover:text-blue-500 transition duration-300 font-semibold">Posts</a>
+                        <a href="{% url 'about' %}"
+                            class="py-4 px-2 text-gray-500 hover:text-blue-500 transition duration-300 font-semibold">About
+                            Us</a>
+                        <a href="{% url 'contact' %}"
+                            class="py-4 px-2 text-gray-500 hover:text-blue-500 transition duration-300 font-semibold">Contact
+                            Us</a>
+                    </div>
+                </div>
+                <!-- Secondary Navbar items -->
+                <div class="hidden md:flex items-center space-x-3 ">
+                    {% if user.is_authenticated %}
+                    <form action="{% url 'logout' %}" method="post" class="inline">
+                        {% csrf_token %}
+                        <button type="submit"
+                            class="py-2 px-2 font-medium text-gray-500 rounded hover:bg-gray-200 transition duration-300">Log
+                            Out</button>
+                    </form>
+                    {% else %}
+                    <a href="{% url 'login' %}"
+                        class="py-2 px-2 font-medium text-gray-500 rounded hover:bg-gray-200 transition duration-300">Log
+                        In</a>
+                    <a href="{% url 'users:register' %}"
+                        class="py-2 px-2 font-medium text-white bg-blue-500 rounded hover:bg-blue-400 transition duration-300">Sign
+                        Up</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 mt-8 max-w-4xl">
+        {% if messages %}
+        {% for message in messages %}
+        <div class="bg-blue-100 border-t border-b border-blue-500 text-blue-700 px-4 py-3 mb-6" role="alert">
+            <p class="font-bold">Info</p>
+            <p class="text-sm">{{ message }}</p>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="bg-gray-800 text-white py-12 mt-12">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="text-lg font-bold mb-4">The Tech Blog</h3>
+                <p class="text-gray-400 text-sm">
+                    Connecting developers and tech enthusiasts with the latest insights and tutorials.
+                </p>
+                <div class="mt-4 flex space-x-4">
+                    <!-- Social Placeholders -->
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-github"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="{% url 'home' %}" class="hover:text-blue-400">Home</a></li>
+                    <li><a href="{% url 'blog:post_list' %}" class="hover:text-blue-400">Posts</a></li>
+                    <li><a href="{% url 'about' %}" class="hover:text-blue-400">About Us</a></li>
+                    <li><a href="{% url 'contact' %}" class="hover:text-blue-400">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold mb-4">Newsletter</h3>
+                <p class="text-gray-400 text-sm mb-4">Subscribe to get the latest updates.</p>
+                <form class="flex">
+                    <input type="email" placeholder="Enter your email"
+                        class="px-4 py-2 w-full rounded-l text-gray-900 focus:outline-none">
+                    <button class="bg-blue-600 px-4 py-2 rounded-r hover:bg-blue-700 transition">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="text-center text-gray-500 text-xs mt-12 px-4">
+            &copy; 2026 The Tech Blog. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+
+</html>
